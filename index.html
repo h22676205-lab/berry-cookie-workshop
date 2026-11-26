@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f1ff">
+<title>莓果餅乾工坊</title>
+<meta name="description" content="看線索，把九片餅乾送進烤盤。從親子入門到主廚挑戰的九宮格推理遊戲。">
+<style>
+:root{color-scheme:light;--ink:#30254d;--muted:#625576;--purple:#6240bd;--deep:#5534ac;--line:#e9e1f7;--cream:#fff9ee;--mint:#cef2d8;--white:#fff;--shadow:0 5px 0 #e9dff6;font-family:"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:#f5f1ff;color:var(--ink);font-size:16px}button,select{font:inherit;color:inherit}button{cursor:pointer}button:focus-visible,select:focus-visible{outline:3px solid #7349d0;outline-offset:3px}button:disabled{cursor:default;opacity:.47}.shell{max-width:1160px;margin:auto;padding:0 28px 48px}.top{height:74px;display:flex;justify-content:space-between;align-items:center}.brand{display:flex;align-items:center;gap:10px;font-weight:850;font-size:16px}.brand-mark{background:#e8d9ff;border-radius:12px;width:40px;height:40px;display:grid;place-items:center}.soft-button{padding:9px 15px;background:#fff;border:1px solid #e4d9f5;border-radius:12px;font-weight:750;font-size:.9rem}.soft-button:hover{background:#f2eaff}
+.hero{min-height:225px;border-radius:26px;background:#e9dcff;position:relative;overflow:hidden;display:flex;align-items:center;padding:32px 40px;isolation:isolate}.hero-copy{z-index:1}.hero h1{margin:0 0 10px;font-size:clamp(2.05rem,5vw,3.65rem);line-height:1.13;font-weight:950;letter-spacing:.035em}.hero p{margin:0;font-weight:650;color:#5c4979;line-height:1.7}.art{position:absolute;inset:0 0 0 auto;width:40%;pointer-events:none}.art:before{content:"";position:absolute;width:280px;height:280px;border:2px dashed #cbb5f2;border-radius:50%;right:35px;top:-30px}.art:after{content:"";position:absolute;width:330px;height:330px;border:2px solid #f7efff;border-radius:50%;right:11px;top:-53px}.art-cookie{position:absolute;z-index:1;filter:drop-shadow(0 10px 0 #b59ada66)}.art-cookie.main{right:26%;top:19%;transform:rotate(-14deg)}.art-cookie.side{right:10%;top:43%;transform:rotate(15deg)}.art-cookie.mini{right:61%;top:46%;transform:rotate(20deg)}.spark{position:absolute;color:#986bd5;font-size:28px;font-weight:900}.spark.one{right:15%;top:14%}.spark.two{right:53%;top:14%;font-size:18px}.spark.three{right:50%;bottom:11%;font-size:22px}.crumb{position:absolute;width:9px;height:9px;background:#b290e6;border-radius:40%;transform:rotate(30deg);right:71%;top:37%}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:15px;margin:23px 0 19px}.tabs{display:flex;gap:5px;padding:5px;background:#ebe3f9;border-radius:14px}.tab{border:0;background:transparent;padding:10px 15px;border-radius:10px;font-weight:800;color:#55476c;font-size:.94rem;white-space:nowrap}.tab[aria-pressed="true"]{background:#fff;color:var(--deep);box-shadow:0 2px 4px #4723781a}.tab:hover:not([aria-pressed="true"]){background:#f4eefe}.level-control{display:flex;align-items:center;gap:8px;font-weight:800;font-size:.9rem}.select-wrap{position:relative}.select-wrap:after{content:"";position:absolute;width:7px;height:7px;border:solid var(--purple);border-width:0 2px 2px 0;transform:rotate(45deg);right:15px;top:15px;pointer-events:none}select{appearance:none;background:#fff;border:1px solid #e4d9f5;border-radius:12px;padding:10px 32px 10px 12px;font-weight:750}
+.game{display:grid;grid-template-columns:1fr .87fr;gap:18px;align-items:start}.panel{border:1px solid var(--line);border-radius:22px;background:#fff;box-shadow:var(--shadow);min-width:0;padding:23px}.panel h2{font-size:1.25rem;margin:0;font-weight:900}.panel-header{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:14px}.counter{font-size:.86rem;color:var(--deep);background:#f1e9ff;padding:5px 9px;border-radius:999px;font-weight:850;white-space:nowrap}.board-shell{width:min(100%,333px);margin:0 auto 15px;display:grid;grid-template-columns:23px 1fr;grid-template-rows:19px 1fr;gap:4px}.axes{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;align-items:center;color:#746280;font-size:.82rem;font-weight:900}.axes.rows{grid-template-columns:1fr;grid-template-rows:repeat(3,1fr)}.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;padding:9px;border-radius:20px;background:#efdac5;box-shadow:inset 0 -4px #e2c5ac;aspect-ratio:1}.cell{border:2px dashed #deba98;background:#fff5e5;display:grid;place-items:center;border-radius:13px;position:relative;min-width:0;padding:0;touch-action:manipulation}.cell:hover,.cell.drag-over{border-color:#9870da;background:#f6ecff}.cell.filled{border-style:solid;border-color:#f8e4cb}.cell.highlight{border:2px solid #9061d7;background:#efe1ff}.cell[aria-pressed="true"]{outline:3px solid #7952c7;outline-offset:-2px}.cell.incorrect{border:2px solid #c94858;background:#ffedf0}.cell.correct{border:2px solid #58a26f;background:#edf9ec}.cell .cookie{width:68%;max-width:64px}.plus{font-size:1.4rem;color:#987856;font-weight:700}.rack-label{font-weight:850;margin:0 0 7px;font-size:.94rem}.rack{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:5px}.rack-slot{height:48px;display:grid;place-items:center;background:#f6f0ff;border:1px solid #ebdefa;border-radius:10px;padding:0;min-width:0}.rack-slot .cookie{width:75%;max-width:39px}.rack-slot:hover:enabled,.rack-slot[aria-pressed="true"]{border-color:#9868d8;background:#ead9ff}.rack-slot[aria-pressed="true"]{outline:2px solid #8654d0;outline-offset:1px}.rack-slot:disabled{opacity:1;background:#faf8fc;border-style:dashed;color:#9b87b0}.actions{display:grid;grid-template-columns:auto auto 1fr;gap:7px;margin-top:14px}.actions button{min-height:43px}.action-primary{background:var(--purple);border:1px solid var(--purple);color:#fff;border-radius:12px;font-weight:900;padding:8px 12px;box-shadow:0 3px 0 #49299f}.action-primary:hover{background:#5534ac}.action-hint{background:var(--mint);border:1px solid #aeddbd;border-radius:12px;font-weight:850;padding:8px 12px}.action-hint:hover{background:#b6ebc4}.status{margin:13px 0 0;min-height:1.55em;line-height:1.55;font-weight:650;font-size:.88rem;color:var(--muted)}.status.win{color:#216139;font-weight:850}.status.warn{color:#962e49}
+.clue-intro{margin:0 0 13px;color:var(--muted);font-size:.9rem;line-height:1.55}.clues{display:grid;gap:7px;list-style:none;padding:0;margin:0}.clue{width:100%;display:flex;align-items:center;gap:9px;text-align:left;border:1px solid #efe6fb;border-radius:12px;background:#faf7ff;padding:7px 9px;min-height:43px;line-height:1.36;font-weight:700;font-size:.9rem}.clue:hover,.clue[aria-pressed="true"]{background:#eee2ff;border-color:#c6a5f2}.clue .cookie{width:25px;flex:none}.clue strong{color:var(--deep);font-weight:900}.mini-grid{margin-left:auto;flex:none;display:grid;grid-template-columns:repeat(3,6px);gap:2px}.mini-grid i{width:6px;height:6px;border-radius:2px;background:#e5dbf1}.mini-grid i.on{background:#8654d0}.mini-grid i.off{background:#c86073}.bottom-progress{margin-top:20px;display:flex;gap:8px;align-items:center;color:var(--muted);font-weight:720;font-size:.88rem}.bottom-progress .star{color:#7650c8;font-size:1.1rem}.win-actions{display:flex;gap:8px;align-items:center;margin-top:9px}.win-actions[hidden]{display:none}
+.cookie{display:inline-block;aspect-ratio:1;width:22px;position:relative;vertical-align:middle;flex:none;--dough:#ffcf84;--toast:#bb732f;--chip:#8d4f33;isolation:isolate}.cookie.f1{--dough:#f5aec6;--toast:#b3537f;--chip:#792350}.cookie.f2{--dough:#d6b4ff;--toast:#8c5bc2;--chip:#532c8d}.cookie:before,.cookie:after{content:"";position:absolute;inset:5%;border-radius:19%;background:var(--toast);z-index:-2}.cookie:after{inset:5% 8% 13%;background:radial-gradient(circle at 34% 29%,#fff9 0 5%,transparent 7%),var(--dough);z-index:-1}.cookie.circle:before,.cookie.circle:after{border-radius:50%}.cookie.triangle:before,.cookie.triangle:after{clip-path:polygon(44% 5%,51% 2%,58% 7%,98% 84%,98% 91%,93% 97%,8% 97%,2% 91%,3% 84%);border-radius:0}.cookie.triangle:after{inset:5% 10% 13%}.cookie b{position:absolute;width:15%;height:15%;border-radius:50%;background:var(--chip);top:47%;left:43%;transform:rotate(15deg);box-shadow:0 1px #ffffff57}.cookie.f1 b:first-child{left:29%;top:49%}.cookie.f1 b:nth-child(2){left:56%;top:49%}.cookie.f2 b:first-child{left:43%;top:34%}.cookie.f2 b:nth-child(2){left:28%;top:58%}.cookie.f2 b:nth-child(3){left:57%;top:58%}.brand-mark .cookie{width:29px}.art .main .cookie{width:127px}.art .side .cookie{width:87px}.art .mini .cookie{width:65px}
+dialog{border:1px solid var(--line);border-radius:21px;padding:25px;width:min(92%,470px);color:var(--ink);box-shadow:0 15px 45px #30254d40}dialog::backdrop{background:#33264c72}dialog h2{margin-top:0}dialog li{margin-block:9px;line-height:1.55}dialog .legend{display:flex;gap:14px;flex-wrap:wrap;line-height:1.6;margin:16px 0}.legend .cookie{width:25px}
+.pocket-clues{display:none}.cell.excluded{border-color:#bc5269;background:#f8e0e9}
+@media(max-width:760px){.shell{padding:0 14px 30px}.top{height:61px}.hero{min-height:165px;padding:24px 20px}.hero h1{margin-bottom:7px}.hero p{max-width:235px;font-size:.9rem}.art{width:34%;opacity:.84}.art:before,.art:after,.art .mini,.spark.two,.crumb{display:none}.art .main{right:25%;top:20%}.art .side{right:8%;top:55%}.art .main .cookie{width:74px}.art .side .cookie{width:46px}.spark.one{right:12%;top:10%;font-size:20px}.spark.three{right:65%;font-size:15px}.bar{flex-wrap:wrap;margin:15px 0 13px;gap:9px}.tabs{max-width:100%;flex:1;justify-content:space-between}.tab{flex:1;padding:8px 7px;font-size:.86rem}.game{grid-template-columns:1fr}.panel{padding:16px}.board-shell{width:min(100%,320px)}.rack{grid-template-columns:repeat(9,minmax(0,1fr))}.rack-slot{height:43px}.actions .soft-button{padding-inline:9px}.clue{min-height:44px}}
+@media(max-width:400px){.hero p{max-width:195px}.rack{grid-template-columns:repeat(5,minmax(0,1fr))}.rack-slot{height:42px}.rack-slot .cookie{max-width:32px}.actions{gap:5px}.actions button{font-size:.86rem}}@media(prefers-reduced-motion:no-preference){button{transition:background-color .12s,border-color .12s}dialog[open]{animation:appear .17s ease-out}@keyframes appear{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}}
+@media(max-width:760px){.pocket-clues{display:block;background:#f5edff;border-radius:14px;padding:8px;margin-bottom:12px}.pocket-nav{display:flex;align-items:center;justify-content:space-between;gap:5px;margin-bottom:6px}.pocket-nav .soft-button{padding:5px 8px;min-height:34px;font-size:.82rem}.pocket-count{font-size:.83rem;font-weight:850;color:var(--deep)}.pocket-clues .clue{background:white}.pocket-clues .clue[aria-pressed="true"]{background:#eee2ff}}
+</style>
+</head>
+<body>
+<main class="shell">
+  <header class="top">
+    <div class="brand"><span class="brand-mark" data-cookie="0" aria-hidden="true"></span><span>莓果餅乾工坊</span></div>
+    <button class="soft-button" id="help" type="button">怎麼玩</button>
+  </header>
+  <section class="hero" aria-labelledby="title">
+    <div class="hero-copy"><h1 id="title">莓果餅乾工坊</h1><p>看線索，找位置。<br>把 9 片餅乾送進烤盤！</p></div>
+    <div class="art" aria-hidden="true"><span class="spark one">✦</span><span class="spark two">✧</span><span class="spark three">✦</span><span class="crumb"></span><span class="art-cookie main" data-cookie="8"></span><span class="art-cookie mini" data-cookie="3"></span><span class="art-cookie side" data-cookie="1"></span></div>
+  </section>
+  <div class="bar">
+    <div class="tabs" aria-label="選擇難度">
+      <button class="tab" data-mode="0" type="button">小小烘焙師</button>
+      <button class="tab" data-mode="1" type="button">家庭挑戰</button>
+      <button class="tab" data-mode="2" type="button">主廚級</button>
+    </div>
+    <label class="level-control">關卡 <span class="select-wrap"><select id="level"></select></span></label>
+  </div>
+  <div class="game">
+    <section class="panel" aria-labelledby="board-title">
+      <div class="panel-header"><h2 id="board-title">我的烤盤</h2><span class="counter" id="counter"></span></div>
+      <div class="pocket-clues">
+        <div class="pocket-nav">
+          <button class="soft-button" id="prior-clue" type="button">上一張</button>
+          <span class="pocket-count" id="pocket-count"></span>
+          <button class="soft-button" id="later-clue" type="button">下一張</button>
+        </div>
+        <button class="clue" id="pocket-clue" type="button"></button>
+      </div>
+      <div class="board-shell">
+        <div></div><div class="axes" aria-hidden="true"><span>左</span><span>中</span><span>右</span></div>
+        <div class="axes rows" aria-hidden="true"><span>上</span><span>中</span><span>下</span></div>
+        <div class="board" id="board" aria-label="九宮格烤盤"></div>
+      </div>
+      <p class="rack-label">待烤餅乾</p>
+      <div class="rack" id="rack" aria-label="待烤餅乾"></div>
+      <div class="actions">
+        <button class="soft-button" type="button" id="undo">復原</button>
+        <button class="action-hint" type="button" id="hint">給我提示</button>
+        <button class="action-primary" type="button" id="check">檢查答案</button>
+      </div>
+      <p class="status" id="status" role="status"></p>
+      <div class="win-actions" id="win-actions" hidden><button class="action-primary" id="next" type="button">下一關</button></div>
+    </section>
+    <section class="panel" aria-labelledby="clue-title">
+      <div class="panel-header"><h2 id="clue-title">線索小卡</h2><button class="soft-button" type="button" id="reset">這關重來</button></div>
+      <p class="clue-intro" id="clue-intro"></p>
+      <ol class="clues" id="clues"></ol>
+    </section>
+  </div>
+  <footer class="bottom-progress"><span class="star" aria-hidden="true">★</span><span id="progress"></span></footer>
+</main>
+<dialog id="help-dialog" aria-labelledby="help-title">
+  <h2 id="help-title">怎麼玩</h2>
+  <ol>
+    <li>點一片餅乾，再點烤盤上的格子。電腦也可以用滑鼠拖放。</li>
+    <li>點烤盤上的餅乾可以移動或和另一片互換。再點原來那格，餅乾就會回到下方。</li>
+    <li>讀完線索，把 9 片都擺好，再按「檢查答案」。卡關時可以按「給我提示」。</li>
+  </ol>
+  <div class="legend"><span><i data-cookie="0" aria-hidden="true"></i> 奶油 1 點</span><span><i data-cookie="1" aria-hidden="true"></i> 草莓 2 點</span><span><i data-cookie="2" aria-hidden="true"></i> 葡萄 3 點</span></div>
+  <form method="dialog"><button class="action-primary">開始玩</button></form>
+</dialog>
+<script>
+const LEVELS = /* levels-start */[[{"name":"初次出爐","solution":[2,0,7,4,3,6,1,8,5],"clues":[["at",1,6],["at",2,0],["at",0,1],["at",5,8],["at",6,5],["at",4,3],["row",8,2],["col",7,2]]},{"name":"奶油花園","solution":[5,4,0,6,1,7,3,8,2],"clues":[["at",3,6],["at",7,5],["at",8,7],["at",1,4],["at",2,8],["row",6,1],["col",5,0],["col",0,2]]},{"name":"葡萄野餐","solution":[2,7,6,5,1,3,8,4,0],"clues":[["at",3,5],["at",1,4],["at",4,7],["at",0,8],["at",2,0],["at",5,3],["col",6,2],["row",7,0]]},{"name":"甜點櫥窗","solution":[0,5,4,7,1,6,2,8,3],"clues":[["at",6,5],["at",8,7],["at",3,8],["at",1,4],["at",2,6],["col",4,2],["row",7,1],["col",0,0]]},{"name":"草莓早餐","solution":[6,7,5,4,1,2,8,0,3],"clues":[["at",4,3],["at",7,1],["at",3,8],["at",2,5],["at",0,7],["at",8,6],["row",1,1],["col",6,0]]},{"name":"雲朵烤盤","solution":[2,1,5,0,6,4,3,7,8],"clues":[["at",1,1],["at",2,0],["at",6,4],["at",0,3],["at",4,5],["row",5,0],["col",3,0],["col",8,2]]},{"name":"小兔下午茶","solution":[6,7,3,8,0,2,4,5,1],"clues":[["at",5,7],["at",0,4],["at",6,0],["at",8,3],["at",3,2],["row",7,0],["col",4,0],["row",1,2]]},{"name":"奶香小屋","solution":[7,8,1,5,3,4,2,6,0],"clues":[["at",5,3],["at",0,8],["at",7,0],["at",2,6],["row",1,0],["col",4,2],["col",1,2],["row",6,2],["row",3,1]]},{"name":"莓果便當","solution":[2,6,1,5,3,8,0,7,4],"clues":[["at",5,3],["at",6,1],["at",2,0],["at",4,8],["row",7,2],["col",3,1],["row",1,0],["col",0,0]]},{"name":"糖霜星星","solution":[5,1,2,4,8,3,7,6,0],"clues":[["at",7,6],["at",3,5],["at",8,4],["at",2,2],["row",6,2],["col",1,1],["col",0,2],["row",4,1]]},{"name":"餅乾野餐籃","solution":[7,5,8,6,3,1,2,0,4],"clues":[["at",5,1],["at",8,2],["at",2,6],["col",1,2],["row",4,2],["col",4,2],["row",7,0],["col",6,0],["row",3,1]]},{"name":"小小畢業考","solution":[5,6,1,3,4,7,0,2,8],"clues":[["at",2,7],["at",5,0],["at",8,8],["col",7,2],["row",1,0],["col",6,1],["row",0,2],["row",6,0],["col",3,0]]}],[{"name":"莓果小徑","solution":[8,5,0,4,3,1,7,6,2],"clues":[["at",6,7],["at",4,3],["sameCol",3,6],["sameCol",7,8],["above",8,4],["row",1,1],["left",5,0]]},{"name":"午後茶會","solution":[7,6,0,3,1,4,2,8,5],"clues":[["at",8,7],["at",1,4],["sameCol",0,4],["above",4,5],["col",3,0],["above",6,8],["sameRow",3,4],["above",7,3]]},{"name":"香草快車","solution":[0,6,7,5,2,8,1,4,3],"clues":[["at",1,6],["at",7,2],["col",0,0],["sameCol",3,7],["sameRow",6,7],["sameRow",3,4],["sameCol",2,6],["left",5,2]]},{"name":"月光點心","solution":[6,7,5,0,8,1,4,2,3],"clues":[["at",5,2],["at",1,5],["sameCol",2,8],["left",8,1],["above",6,4],["noRow",0,2],["left",6,7]]},{"name":"春日茶桌","solution":[5,1,3,7,6,8,2,4,0],"clues":[["at",1,1],["at",4,7],["sameCol",0,3],["row",0,2],["sameRow",3,5],["col",7,0],["above",6,4],["sameRow",0,2],["left",5,1]]},{"name":"松鼠的點心盒","solution":[7,5,0,2,8,4,6,1,3],"clues":[["at",2,3],["at",7,0],["row",0,0],["above",0,3],["sameRow",1,3],["edge",1],["sameRow",4,8],["above",4,3],["noCol",5,0]]},{"name":"雨天烘焙","solution":[0,7,4,2,3,8,5,6,1],"clues":[["at",2,3],["at",8,5],["col",1,2],["edge",7],["left",5,1],["sameRow",4,7],["above",0,2],["left",5,6]]},{"name":"莓果音樂會","solution":[4,2,7,5,3,1,6,0,8],"clues":[["at",4,0],["at",2,1],["sameRow",1,3],["col",3,1],["sameRow",6,8],["col",8,2],["row",7,0],["above",5,6]]},{"name":"雲上甜點車","solution":[5,2,6,3,4,1,8,0,7],"clues":[["at",6,2],["col",4,1],["row",4,1],["sameCol",1,6],["sameCol",0,2],["left",8,0],["row",7,2],["noRow",0,0],["corner",5]]},{"name":"果園午餐","solution":[1,0,6,2,7,4,8,3,5],"clues":[["at",8,6],["corner",6],["col",5,2],["sameRow",5,8],["above",1,2],["row",7,1],["sameCol",4,5],["above",7,3]]},{"name":"花窗裡的餅乾","solution":[5,1,8,7,2,3,4,6,0],"clues":[["at",4,6],["corner",8],["row",1,0],["left",6,0],["corner",5],["above",7,4],["noCol",5,2],["above",3,0],["row",3,1]]},{"name":"週末烤盤","solution":[4,8,6,0,1,7,2,5,3],"clues":[["at",8,1],["edge",7],["row",0,1],["row",6,0],["col",4,0],["sameRow",0,1],["sameRow",0,7],["sameCol",3,7],["above",4,0],["sameCol",1,5]]}],[{"name":"午夜訂單","solution":[3,1,6,5,2,7,0,4,8],"clues":[["apart",0,6],["noRow",0,0],["noCol",6,1],["left",1,6],["corner",3],["edge",5],["sameRow",2,5],["above",1,2],["sameCol",0,3],["above",7,8]]},{"name":"森林茶席","solution":[7,3,2,1,0,5,6,4,8],"clues":[["apart",4,7],["noCol",7,2],["edge",4],["corner",8],["apart",0,7],["sameRow",4,8],["corner",2],["sameRow",0,1],["sameCol",5,8],["above",7,6],["diagonal",0,6]]},{"name":"迷路的餅乾","solution":[3,8,1,5,7,4,0,2,6],"clues":[["noCol",3,2],["apart",2,3],["noRow",2,0],["edge",2],["edge",8],["sameRow",1,8],["sameCol",1,6],["diagonal",3,7],["left",5,7],["diagonal",4,8]]},{"name":"主廚的秘密","solution":[6,4,0,2,7,3,1,8,5],"clues":[["apart",4,5],["edge",4],["noCol",8,2],["noRow",0,1],["sameRow",4,6],["left",1,8],["diagonal",6,7],["sameCol",0,5],["above",7,8],["touch",0,3]]},{"name":"古堡茶會","solution":[6,4,1,2,0,7,8,3,5],"clues":[["noCol",5,0],["edge",7],["diagonal",0,5],["above",7,5],["noRow",2,2],["touch",3,5],["diagonal",4,7],["above",1,5],["sameRow",1,6]]},{"name":"失序的烤盤","solution":[4,5,1,0,8,2,6,7,3],"clues":[["apart",3,6],["noRow",3,0],["touch",2,3],["edge",2],["left",6,3],["sameCol",5,7],["sameRow",0,2],["touch",2,8],["sameCol",1,3],["sameRow",1,5]]},{"name":"夜市甜點攤","solution":[1,8,2,0,7,3,6,5,4],"clues":[["corner",4],["edge",0],["corner",6],["sameCol",0,6],["left",6,5],["above",8,5],["sameRow",2,8],["edge",3],["left",1,2]]},{"name":"兩封邀請函","solution":[6,2,4,8,7,3,5,1,0],"clues":[["noRow",7,2],["noCol",5,2],["corner",6],["touch",2,6],["touch",1,7],["above",2,7],["left",7,3],["left",6,4],["diagonal",2,8]]},{"name":"海邊的第九格","solution":[4,8,0,6,5,3,2,1,7],"clues":[["noCol",1,0],["edge",6],["apart",1,8],["noCol",6,2],["corner",2],["sameCol",1,5],["left",1,7],["above",8,1],["left",4,0]]},{"name":"甜點盲盒","solution":[0,5,1,2,7,3,8,4,6],"clues":[["noCol",2,2],["edge",5],["diagonal",2,4],["touch",0,2],["corner",8],["above",5,4],["diagonal",3,5],["above",3,6],["sameRow",0,1]]},{"name":"主廚的考題","solution":[1,0,4,3,7,2,6,8,5],"clues":[["apart",0,8],["noCol",4,1],["noRow",6,1],["edge",8],["left",6,8],["above",4,2],["sameRow",2,3],["sameCol",1,6],["above",0,7]]},{"name":"最後一爐","solution":[8,7,3,2,5,1,4,0,6],"clues":[["apart",0,7],["noRow",7,2],["edge",7],["apart",4,7],["noRow",8,1],["diagonal",5,6],["diagonal",3,5],["left",0,6],["sameCol",2,4],["corner",4],["left",8,7]]}]]/* levels-end */;
+const $ = id => document.getElementById(id);
+const INDEXES = [0, 1, 2, 3, 4, 5, 6, 7, 8];
+const row = p => Math.floor(p / 3);
+const col = p => p % 3;
+const rowNames = ['上排', '中排', '下排'];
+const colNames = ['左欄', '中欄', '右欄'];
+const cellNames = ['左上角', '上排中央', '右上角', '中排左邊', '正中央', '中排右邊', '左下角', '下排中央', '右下角'];
+const flavorNames = ['奶油', '草莓', '葡萄'];
+const shapeNames = ['圓形', '三角', '方形'];
+const flavor = id => id % 3;
+const shape = id => Math.floor(id / 3);
+const label = id => flavorNames[flavor(id)] + shapeNames[shape(id)];
+const spokenLabel = id => label(id) + '，' + (flavor(id) + 1) + ' 點';
+const toast = (id, size = '') => '<span aria-hidden="true" class="cookie ' +
+  ['circle', 'triangle', 'square'][shape(id)] + ' f' + flavor(id) + ' ' + size + '">' +
+  '<b></b>'.repeat(flavor(id) + 1) + '</span>';
+document.querySelectorAll('[data-cookie]').forEach(el => { el.innerHTML = toast(Number(el.dataset.cookie)); });
+
+const STORAGE = 'berry-bakery-v1';
+function loadProgress() {
+  try { return JSON.parse(localStorage.getItem(STORAGE)) || {}; } catch { return {}; }
+}
+let saved = loadProgress();
+let mode = Number.isInteger(saved.mode) && LEVELS[saved.mode] ? saved.mode : 0;
+let level = Number.isInteger(saved.level) && LEVELS[mode][saved.level] ? saved.level : 0;
+let completed = new Set(Array.isArray(saved.completed) ? saved.completed : []);
+let board, history, selected, activeClue, pocketIndex, feedback, won, dragCookie;
+const puzzle = () => LEVELS[mode][level];
+const key = () => mode + '-' + level;
+function persist() {
+  try { localStorage.setItem(STORAGE, JSON.stringify({ mode, level, completed: [...completed] })); } catch {}
+}
+function status(message, tone = '') {
+  $('status').className = 'status ' + tone;
+  $('status').textContent = message;
+}
+function start() {
+  board = Array(9).fill(null);
+  history = [];
+  selected = activeClue = feedback = dragCookie = null;
+  pocketIndex = 0;
+  won = false;
+  document.querySelectorAll('[data-mode]').forEach(button =>
+    button.setAttribute('aria-pressed', Number(button.dataset.mode) === mode));
+  $('level').replaceChildren(...LEVELS[mode].map(({name}, i) => new Option(
+    (i + 1) + ' · ' + name + (completed.has(mode + '-' + i) ? ' ★' : ''), i)));
+  $('level').value = level;
+  $('clue-intro').textContent = [
+    '先找出指定格子的餅乾。點小卡就會亮起對應位置。',
+    '把位置線索和餅乾之間的關係一起看。',
+    '這裡沒有直接指定的格子。試著把相鄰、方向和排除線索串起來。',
+  ][mode];
+  status('先選一片餅乾，再點烤盤上的格子。');
+  persist();
+  render();
+}
+function zone(type, value) {
+  if (type === 'at') return [value];
+  if (type === 'row' || type === 'noRow') return INDEXES.filter(p => row(p) === value);
+  if (type === 'col' || type === 'noCol') return INDEXES.filter(p => col(p) === value);
+  if (type === 'corner') return [0, 2, 6, 8];
+  if (type === 'edge') return [1, 3, 5, 7];
+  return [];
+}
+function clueMarkup([type, id, value]) {
+  const subject = toast(id) + '<span>' + label(id);
+  const object = value == null ? '' : '<strong>' + label(value) + '</strong>';
+  const tails = {
+    at: () => '在<strong>' + cellNames[value] + '</strong>',
+    row: () => '在<strong>' + rowNames[value] + '</strong>',
+    col: () => '在<strong>' + colNames[value] + '</strong>',
+    noRow: () => '<strong>不在</strong>' + rowNames[value],
+    noCol: () => '<strong>不在</strong>' + colNames[value],
+    corner: () => '在<strong>角落</strong>',
+    edge: () => '在<strong>邊線中央</strong>',
+    left: () => '和' + object + '同排，並在它左邊',
+    above: () => '和' + object + '同欄，並在它上方',
+    touch: () => '和' + object + '共用一條邊',
+    diagonal: () => '和' + object + '只碰到一個角',
+    apart: () => '和' + object + '沒有共用邊',
+    sameRow: () => '和' + object + '在同一排',
+    sameCol: () => '和' + object + '在同一欄',
+  };
+  const cells = zone(type, value);
+  const mini = cells.length ? '<span class="mini-grid" aria-hidden="true">' +
+    INDEXES.map(p => '<i class="' + (cells.includes(p) ? (type.startsWith('no') ? 'off' : 'on') : '') + '"></i>').join('') + '</span>' : '';
+  return subject + ' ' + tails[type]() + '</span>' + mini;
+}
+function render() {
+  const focusKey = document.activeElement?.dataset.focus;
+  const selection = activeClue === null ? [] : zone(puzzle().clues[activeClue][0], puzzle().clues[activeClue][2]);
+  const exclusion = activeClue !== null && puzzle().clues[activeClue][0].startsWith('no');
+  const covered = board.filter(id => id !== null).length;
+  $('counter').textContent = covered + ' / 9 片';
+  $('board').innerHTML = board.map((id, cell) => {
+    const classes = ['cell'];
+    if (id !== null) classes.push('filled');
+    if (selection.includes(cell)) classes.push(exclusion ? 'excluded' : 'highlight');
+    if (feedback?.includes(cell)) classes.push('incorrect');
+    if (won) classes.push('correct');
+    return '<button type="button" class="' + classes.join(' ') + '" data-focus="cell-' + cell +
+      '" data-cell="' + cell + '" aria-pressed="' + (id !== null && id === selected) +
+      '" aria-label="' + cellNames[cell] + '，' + (id === null ? '空格' : spokenLabel(id)) +
+      '" draggable="' + (id !== null) + '">' + (id === null ? '<span class="plus" aria-hidden="true">+</span>' : toast(id)) + '</button>';
+  }).join('');
+  $('rack').innerHTML = INDEXES.map(id => board.includes(id)
+    ? '<button type="button" class="rack-slot" disabled aria-label="已放入烤盤">·</button>'
+    : '<button type="button" class="rack-slot" data-cookie-id="' + id + '" data-focus="rack-' + id +
+      '" aria-pressed="' + (selected === id) + '" aria-label="' + spokenLabel(id) +
+      '" draggable="true">' + toast(id) + '</button>').join('');
+  $('clues').innerHTML = puzzle().clues.map((clue, i) => '<li><button type="button" class="clue" data-focus="clue-' +
+    i + '" data-clue="' + i + '" aria-pressed="' + (activeClue === i) + '">' + clueMarkup(clue) + '</button></li>').join('');
+  $('pocket-count').textContent = '線索 ' + (pocketIndex + 1) + ' / ' + puzzle().clues.length;
+  $('pocket-clue').innerHTML = clueMarkup(puzzle().clues[pocketIndex]);
+  $('pocket-clue').setAttribute('aria-pressed', activeClue === pocketIndex);
+  $('prior-clue').disabled = pocketIndex === 0;
+  $('later-clue').disabled = pocketIndex + 1 === puzzle().clues.length;
+  $('undo').disabled = !history.length;
+  $('hint').disabled = won;
+  $('check').disabled = won;
+  $('win-actions').hidden = !won || (mode === LEVELS.length - 1 && level === LEVELS[mode].length - 1);
+  $('progress').textContent = '已完成 ' + completed.size + ' / ' + LEVELS.flat().length + ' 關';
+  if (focusKey) document.querySelector('[data-focus="' + focusKey + '"]')?.focus({preventScroll: true});
+}
+function update(next) {
+  history.push([...board]);
+  board = next;
+  selected = feedback = null;
+  won = false;
+}
+function choose(id) {
+  selected = selected === id ? null : id;
+  activeClue = null;
+  status(selected === null ? '先選一片餅乾。' : '選了' + label(id) + '。點一下要放的格子。');
+  render();
+}
+function place(id, cell, returnToRack = false) {
+  const previous = board.indexOf(id);
+  if (previous === cell && !returnToRack) return;
+  const next = [...board];
+  if (previous !== -1) next[previous] = returnToRack ? null : next[cell];
+  if (!returnToRack) next[cell] = id;
+  update(next);
+  activeClue = null;
+  status(returnToRack ? label(id) + '回到下方了。' : label(id) + '放在' + cellNames[cell] + '。');
+  render();
+}
+$('board').addEventListener('click', event => {
+  const button = event.target.closest('[data-cell]');
+  if (!button) return;
+  const cell = Number(button.dataset.cell);
+  if (selected !== null) place(selected, cell, board[cell] === selected);
+  else if (board[cell] !== null) choose(board[cell]);
+  else status('先選一片餅乾，再點烤盤上的格子。');
+});
+$('rack').addEventListener('click', event => {
+  const button = event.target.closest('[data-cookie-id]');
+  if (button) choose(Number(button.dataset.cookieId));
+});
+function showClue(i) {
+  pocketIndex = i;
+  activeClue = activeClue === i ? null : i;
+  const [type, id, value] = puzzle().clues[i];
+  if (activeClue !== null && zone(type, value).length) {
+    status(type.startsWith('no') ? label(id) + '要避開亮起的格子。' : '亮起的是' + label(id) + '可能的位置。');
+  } else if (activeClue !== null) {
+    status('一起看看' + label(id) + '和' + label(value) + '的位置。');
+  } else status('依照線索，把餅乾放進烤盤。');
+  render();
+}
+$('clues').addEventListener('click', event => {
+  const button = event.target.closest('[data-clue]');
+  if (button) showClue(Number(button.dataset.clue));
+});
+$('pocket-clue').addEventListener('click', () => showClue(pocketIndex));
+$('prior-clue').addEventListener('click', () => showClue(pocketIndex - 1));
+$('later-clue').addEventListener('click', () => showClue(pocketIndex + 1));
+$('hint').addEventListener('click', () => {
+  const cell = INDEXES.find(p => board[p] !== puzzle().solution[p]);
+  if (cell === undefined) {
+    status('9 片都放對了，可以按「檢查答案」！', 'win');
+    return;
+  }
+  const id = puzzle().solution[cell];
+  place(id, cell);
+  status('提示幫你把' + label(id) + '放到' + cellNames[cell] + '。');
+});
+$('undo').addEventListener('click', () => {
+  if (!history.length) return;
+  board = history.pop();
+  selected = activeClue = feedback = null;
+  won = false;
+  status('已復原上一步。');
+  render();
+});
+$('check').addEventListener('click', () => {
+  if (board.includes(null)) {
+    status('還有 ' + board.filter(id => id === null).length + ' 格是空的。放滿再來檢查吧！', 'warn');
+    return;
+  }
+  selected = activeClue = null;
+  feedback = INDEXES.filter(p => board[p] !== puzzle().solution[p]);
+  if (feedback.length) {
+    status('有 ' + feedback.length + ' 片需要換位置。從框起來的格子找找線索吧。', 'warn');
+  } else {
+    won = true;
+    completed.add(key());
+    persist();
+    const option = $('level').selectedOptions[0];
+    option.textContent = (level + 1) + ' · ' + puzzle().name + ' ★';
+    status('出爐囉！9 片餅乾全部放對了。', 'win');
+  }
+  render();
+});
+$('next').addEventListener('click', () => {
+  if (level + 1 < LEVELS[mode].length) level++;
+  else { mode++; level = 0; }
+  start();
+  $('level').focus();
+});
+$('reset').addEventListener('click', start);
+$('level').addEventListener('change', event => { level = Number(event.target.value); start(); });
+document.querySelectorAll('[data-mode]').forEach(button => button.addEventListener('click', () => {
+  const nextMode = Number(button.dataset.mode);
+  if (nextMode !== mode) { mode = nextMode; level = 0; start(); }
+}));
+$('help').addEventListener('click', () => $('help-dialog').showModal());
+
+document.addEventListener('dragstart', event => {
+  const button = event.target.closest('[draggable="true"]');
+  if (!button) return;
+  dragCookie = button.dataset.cell === undefined ? Number(button.dataset.cookieId) : board[Number(button.dataset.cell)];
+  event.dataTransfer.effectAllowed = 'move';
+  event.dataTransfer.setData('text/plain', String(dragCookie));
+});
+document.addEventListener('dragover', event => {
+  const cell = event.target.closest('[data-cell]');
+  if (dragCookie === null || (!cell && !event.target.closest('#rack'))) return;
+  event.preventDefault();
+  event.dataTransfer.dropEffect = 'move';
+  cell?.classList.add('drag-over');
+});
+document.addEventListener('dragleave', event => event.target.closest('[data-cell]')?.classList.remove('drag-over'));
+document.addEventListener('drop', event => {
+  if (dragCookie === null) return;
+  const cell = event.target.closest('[data-cell]');
+  const rack = event.target.closest('#rack');
+  if (!cell && !rack) return;
+  event.preventDefault();
+  if (cell) place(dragCookie, Number(cell.dataset.cell));
+  else if (board.includes(dragCookie)) place(dragCookie, board.indexOf(dragCookie), true);
+  dragCookie = null;
+});
+document.addEventListener('dragend', () => {
+  dragCookie = null;
+  document.querySelectorAll('.drag-over').forEach(el => el.classList.remove('drag-over'));
+});
+start();
+</script>
+</body>
+</html>
