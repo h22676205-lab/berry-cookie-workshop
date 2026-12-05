@@ -22,13 +22,26 @@ dialog{border:1px solid var(--line);border-radius:21px;padding:25px;width:min(92
 @media(max-width:760px){.pocket-clues{display:block;background:#f5edff;border-radius:14px;padding:8px;margin-bottom:12px}.pocket-nav{display:flex;align-items:center;justify-content:space-between;gap:5px;margin-bottom:6px}.pocket-nav .soft-button{padding:5px 8px;min-height:34px;font-size:.82rem}.pocket-count{font-size:.83rem;font-weight:850;color:var(--deep)}.pocket-clues .clue{background:white}.pocket-clues .clue[aria-pressed="true"]{background:#eee2ff}}
 @media(max-width:360px){.tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));flex-basis:100%}}
 .clue strong .cookie{width:19px;margin-inline:3px}
+.top-actions{display:flex;gap:7px;align-items:center}.reading-toggle[aria-pressed="true"]{background:#e7d9ff;border-color:#aa8cdb;color:var(--deep)}.select-reading{display:none}
+ruby{display:inline-flex;align-items:center;gap:.08em;vertical-align:baseline;white-space:nowrap}
+rt{position:relative;display:block;font-size:.54em;font-weight:650;letter-spacing:0;line-height:1;color:var(--deep);padding-right:.28em}
+.reading-syllable{display:flex;flex-direction:column;align-items:center}
+.reading-symbol{display:block;line-height:.76}
+.reading-mark{position:absolute;left:.87em;top:50%;transform:translateY(-30%);font-size:.87em;line-height:1}
+.reading-mark.light{left:50%;top:-.55em;transform:translateX(-65%)}
+.readings .hero h1{line-height:1.37}.readings .hero h1 rt{font-size:.39em}.readings .clue{line-height:1.65}.readings .soft-button,.readings .tab{line-height:1.3}.readings .select-wrap select{color:transparent;width:clamp(10.5rem,58vw,15rem);min-height:52px}.readings .select-wrap option{color:var(--ink)}.readings .select-reading{position:absolute;inset:0 28px 0 12px;display:flex;align-items:center;pointer-events:none;font-size:.88rem;line-height:1.28}.readings .select-wrap:after{top:23px}
+@media(max-width:760px){.readings .tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));flex-basis:100%}.readings .art{opacity:.28}.readings .hero h1{font-size:clamp(1.55rem,7.6vw,2.05rem)}.readings .pocket-nav{gap:4px}.readings .pocket-nav .soft-button{font-size:.78rem;padding-inline:5px;white-space:nowrap}.readings .pocket-count{font-size:.76rem;white-space:nowrap}}
+@media(max-width:400px){.top-actions{gap:4px}.top-actions .soft-button{padding-inline:9px;white-space:nowrap}.readings .brand>span:last-child{display:none}.readings .hero p{max-width:255px}}
 </style>
 </head>
 <body>
 <main class="shell">
   <header class="top">
     <div class="brand"><span class="brand-mark" data-cookie="0" aria-hidden="true"></span><span>莓果餅乾工坊</span></div>
-    <button class="soft-button" id="help" type="button">遊戲教學</button>
+    <div class="top-actions">
+      <button class="soft-button reading-toggle" id="reading-toggle" type="button" aria-label="顯示注音" aria-pressed="false">注音</button>
+      <button class="soft-button" id="help" type="button">遊戲教學</button>
+    </div>
   </header>
   <section class="hero" aria-labelledby="title">
     <div class="hero-copy"><h1 id="title">莓果餅乾工坊</h1><p>看線索，找位置。<br>把 9 片餅乾送進烤盤！</p></div>
@@ -41,7 +54,7 @@ dialog{border:1px solid var(--line);border-radius:21px;padding:25px;width:min(92
       <button class="tab" data-mode="1" type="button">家庭挑戰</button>
       <button class="tab" data-mode="2" type="button">主廚級</button>
     </div>
-    <label class="level-control">關卡 <span class="select-wrap"><select id="level"></select></span></label>
+    <label class="level-control">關卡 <span class="select-wrap"><select id="level" aria-label="關卡"></select><span class="select-reading" aria-hidden="true"><span id="select-reading"></span></span></span></label>
   </div>
   <div class="game">
     <section class="panel" aria-labelledby="board-title">
@@ -459,7 +472,178 @@ document.addEventListener('dragend', () => {
   dragCookie = null;
   document.querySelectorAll('.drag-over').forEach(el => el.classList.remove('drag-over'));
 });
+const BOPOMOFO = /* readings-start */{
+  "一":"ㄧ", "三":"ㄙㄢ", "上":"ㄕㄤˋ", "下":"ㄒㄧㄚˋ", "不":"ㄅㄨˋ", "並":"ㄅㄧㄥˋ", "中":"ㄓㄨㄥ", "串":"ㄔㄨㄢˋ", "主":"ㄓㄨˇ", "之":"ㄓ",
+  "九":"ㄐㄧㄡˇ", "也":"ㄧㄝˇ", "乾":"ㄍㄢ", "了":"˙ㄌㄜ", "互":"ㄏㄨˋ", "享":"ㄒㄧㄤˇ", "亮":"ㄌㄧㄤˋ", "人":"ㄖㄣˊ", "他":"ㄊㄚ", "以":"ㄧˇ",
+  "伴":"ㄅㄢˋ", "位":"ㄨㄟˋ", "作":"ㄗㄨㄛˋ", "你":"ㄋㄧˇ", "來":"ㄌㄞˊ", "供":"ㄍㄨㄥ", "依":"ㄧ", "便":"ㄅㄧㄢˋ", "係":"ㄒㄧˋ", "信":"ㄒㄧㄣˋ",
+  "個":"ㄍㄜˋ", "停":"ㄊㄧㄥˊ", "先":"ㄒㄧㄢ", "光":"ㄍㄨㄤ", "兔":"ㄊㄨˋ", "入":"ㄖㄨˋ", "全":"ㄑㄩㄢˊ", "兩":"ㄌㄧㄤˇ", "公":"ㄍㄨㄥ", "共":"ㄍㄨㄥˋ",
+  "其":"ㄑㄧˊ", "再":"ㄗㄞˋ", "凌":"ㄌㄧㄥˊ", "出":"ㄔㄨ", "函":"ㄏㄢˊ", "分":"ㄈㄣ", "初":"ㄔㄨ", "到":"ㄉㄠˋ", "前":"ㄑㄧㄢˊ", "力":"ㄌㄧˋ",
+  "動":"ㄉㄨㄥˋ", "包":"ㄅㄠ", "午":"ㄨˇ", "卡":"ㄎㄚˇ", "原":"ㄩㄢˊ", "友":"ㄧㄡˇ", "口":"ㄎㄡˇ", "古":"ㄍㄨˇ", "另":"ㄌㄧㄥˋ", "只":"ㄓˇ",
+  "可":"ㄎㄜˇ", "台":"ㄊㄞˊ", "右":"ㄧㄡˋ", "吃":"ㄔ", "合":"ㄏㄜˊ", "同":"ㄊㄨㄥˊ", "向":"ㄒㄧㄤˋ", "吧":"˙ㄅㄚ", "味":"ㄨㄟˋ", "和":"ㄏㄜˊ",
+  "咪":"ㄇㄧ", "哪":"ㄋㄚˇ", "單":"ㄉㄢ", "囉":"ㄌㄨㄛˊ", "回":"ㄏㄨㄟˊ", "圃":"ㄆㄨˇ", "園":"ㄩㄢˊ", "圓":"ㄩㄢˊ", "圖":"ㄊㄨˊ", "在":"ㄗㄞˋ",
+  "地":"ㄉㄧˋ", "坊":"ㄈㄤ", "坐":"ㄗㄨㄛˋ", "坡":"ㄆㄛ", "堡":"ㄅㄠˇ", "場":"ㄔㄤˇ", "壁":"ㄅㄧˋ", "夜":"ㄧㄝˋ", "天":"ㄊㄧㄢ", "央":"ㄧㄤ",
+  "失":"ㄕ", "奶":"ㄋㄞˇ", "好":"ㄏㄠˇ", "如":"ㄖㄨˊ", "子":"˙ㄗ", "學":"ㄒㄩㄝˊ", "它":"ㄊㄚ", "完":"ㄨㄢˊ", "定":"ㄉㄧㄥˋ", "客":"ㄎㄜˋ",
+  "宮":"ㄍㄨㄥ", "家":"ㄐㄧㄚ", "密":"ㄇㄧˋ", "封":"ㄈㄥ", "對":"ㄉㄨㄟˋ", "小":"ㄒㄧㄠˇ", "就":"ㄐㄧㄡˋ", "局":"ㄐㄩˊ", "屋":"ㄨ", "山":"ㄕㄢ",
+  "工":"ㄍㄨㄥ", "左":"ㄗㄨㄛˇ", "已":"ㄧˇ", "巾":"ㄐㄧㄣ", "市":"ㄕˋ", "師":"ㄕ", "席":"ㄒㄧˊ", "幫":"ㄅㄤ", "序":"ㄒㄩˋ", "店":"ㄉㄧㄢˋ",
+  "度":"ㄉㄨˋ", "座":"ㄗㄨㄛˋ", "庭":"ㄊㄧㄥˊ", "廚":"ㄔㄨˊ", "式":"ㄕˋ", "張":"ㄓㄤ", "形":"ㄒㄧㄥˊ", "彩":"ㄘㄞˇ", "待":"ㄉㄞˋ", "後":"ㄏㄡˋ",
+  "徑":"ㄐㄧㄥˋ", "徒":"ㄊㄨˊ", "從":"ㄘㄨㄥˊ", "復":"ㄈㄨˋ", "心":"ㄒㄧㄣ", "快":"ㄎㄨㄞˋ", "應":"ㄧㄥ", "成":"ㄔㄥˊ", "我":"ㄨㄛˇ", "或":"ㄏㄨㄛˋ",
+  "戰":"ㄓㄢˋ", "戲":"ㄒㄧˋ", "房":"ㄈㄤˊ", "手":"ㄕㄡˇ", "找":"ㄓㄠˇ", "抄":"ㄔㄠ", "把":"ㄅㄚˇ", "拖":"ㄊㄨㄛ", "指":"ㄓˇ", "按":"ㄢˋ",
+  "挑":"ㄊㄧㄠ", "排":"ㄆㄞˊ", "接":"ㄐㄧㄝ", "推":"ㄊㄨㄟ", "提":"ㄊㄧˊ", "換":"ㄏㄨㄢˋ", "擇":"ㄗㄜˊ", "操":"ㄘㄠ", "擺":"ㄅㄞˇ", "攤":"ㄊㄢ",
+  "放":"ㄈㄤˋ", "教":"ㄐㄧㄠˋ", "方":"ㄈㄤ", "旁":"ㄆㄤˊ", "日":"ㄖˋ", "早":"ㄗㄠˇ", "星":"ㄒㄧㄥ", "春":"ㄔㄨㄣ", "是":"ㄕˋ", "時":"ㄕˊ",
+  "晨":"ㄔㄣˊ", "暗":"ㄢˋ", "最":"ㄗㄨㄟˋ", "會":"ㄏㄨㄟˋ", "月":"ㄩㄝˋ", "有":"ㄧㄡˇ", "朋":"ㄆㄥˊ", "未":"ㄨㄟˋ", "末":"ㄇㄛˋ", "朵":"ㄉㄨㄛˇ",
+  "杯":"ㄅㄟ", "松":"ㄙㄨㄥ", "林":"ㄌㄧㄣˊ", "果":"ㄍㄨㄛˇ", "查":"ㄔㄚˊ", "栗":"ㄌㄧˋ", "校":"ㄒㄧㄠˋ", "格":"ㄍㄜˊ", "框":"ㄎㄨㄤ", "案":"ㄢˋ",
+  "桌":"ㄓㄨㄛ", "條":"ㄊㄧㄠˊ", "棉":"ㄇㄧㄢˊ", "森":"ㄙㄣ", "業":"ㄧㄝˋ", "極":"ㄐㄧˊ", "樂":"ㄌㄜˋ", "樓":"ㄌㄡˊ", "模":"ㄇㄛˊ", "樣":"ㄧㄤˋ",
+  "樹":"ㄕㄨˋ", "檢":"ㄐㄧㄢˇ", "檯":"ㄊㄞˊ", "櫃":"ㄍㄨㄟˋ", "櫥":"ㄔㄨˊ", "欄":"ㄌㄢˊ", "次":"ㄘˋ", "正":"ㄓㄥˋ", "步":"ㄅㄨˋ", "氣":"ㄑㄧˋ",
+  "沒":"ㄇㄟˊ", "河":"ㄏㄜˊ", "油":"ㄧㄡˊ", "注":"ㄓㄨˋ", "海":"ㄏㄞˇ", "消":"ㄒㄧㄠ", "深":"ㄕㄣ", "港":"ㄍㄤˇ", "滑":"ㄏㄨㄚˊ", "滿":"ㄇㄢˇ",
+  "烘":"ㄏㄨㄥ", "烤":"ㄎㄠˇ", "焙":"ㄅㄟˋ", "照":"ㄓㄠˋ", "熊":"ㄒㄩㄥˊ", "營":"ㄧㄥˊ", "爐":"ㄌㄨˊ", "片":"ㄆㄧㄢˋ", "牌":"ㄆㄞˊ", "玩":"ㄨㄢˊ",
+  "玻":"ㄅㄛ", "班":"ㄅㄢ", "球":"ㄑㄧㄡˊ", "理":"ㄌㄧˇ", "璃":"ㄌㄧˊ", "甜":"ㄊㄧㄢˊ", "用":"ㄩㄥˋ", "畔":"ㄆㄢˋ", "畢":"ㄅㄧˋ", "當":"ㄉㄤ",
+  "疊":"ㄉㄧㄝˊ", "白":"ㄅㄞˊ", "的":"˙ㄉㄜ", "盒":"ㄏㄜˊ", "盤":"ㄆㄢˊ", "目":"ㄇㄨˋ", "盲":"ㄇㄤˊ", "直":"ㄓˊ", "相":"ㄒㄧㄤ", "看":"ㄎㄢˋ",
+  "碰":"ㄆㄥˋ", "確":"ㄑㄩㄝˋ", "示":"ㄕˋ", "秘":"ㄇㄧˋ", "移":"ㄧˊ", "稿":"ㄍㄠˇ", "空":"ㄎㄨㄥ", "窗":"ㄔㄨㄤ", "站":"ㄓㄢˋ", "符":"ㄈㄨˊ",
+  "第":"ㄉㄧˋ", "答":"ㄉㄚˊ", "箱":"ㄒㄧㄤ", "簾":"ㄌㄧㄢˊ", "籃":"ㄌㄢˊ", "糖":"ㄊㄤˊ", "級":"ㄐㄧˊ", "索":"ㄙㄨㄛˇ", "紫":"ㄗˇ", "終":"ㄓㄨㄥ",
+  "結":"ㄐㄧㄝˊ", "給":"ㄍㄟˇ", "線":"ㄒㄧㄢˋ", "練":"ㄌㄧㄢˋ", "罐":"ㄍㄨㄢˋ", "置":"ㄓˋ", "習":"ㄒㄧˊ", "考":"ㄎㄠˇ", "聲":"ㄕㄥ", "能":"ㄋㄥˊ",
+  "與":"ㄩˇ", "色":"ㄙㄜˋ", "花":"ㄏㄨㄚ", "茶":"ㄔㄚˊ", "草":"ㄘㄠˇ", "莓":"ㄇㄟˊ", "菜":"ㄘㄞˋ", "萄":"ㄊㄠˊ", "落":"ㄌㄨㄛˋ", "著":"˙ㄓㄜ",
+  "葡":"ㄆㄨˊ", "董":"ㄉㄨㄥˇ", "號":"ㄏㄠˋ", "虹":"ㄏㄨㄥˊ", "蜂":"ㄈㄥ", "蜜":"ㄇㄧˋ", "表":"ㄅㄧㄠˇ", "裡":"ㄌㄧˇ", "要":"ㄧㄠˋ", "親":"ㄑㄧㄣ",
+  "角":"ㄐㄧㄠˇ", "訂":"ㄉㄧㄥˋ", "試":"ㄕˋ", "認":"ㄖㄣˋ", "誰":"ㄕㄟˊ", "請":"ㄑㄧㄥˇ", "謎":"ㄇㄧˊ", "貓":"ㄇㄠ", "起":"ㄑㄧˇ", "路":"ㄌㄨˋ",
+  "車":"ㄔㄜ", "迷":"ㄇㄧˊ", "送":"ㄙㄨㄥˋ", "這":"ㄓㄜˋ", "週":"ㄓㄡ", "進":"ㄐㄧㄣˋ", "遊":"ㄧㄡˊ", "過":"ㄍㄨㄛˋ", "選":"ㄒㄩㄢˇ", "避":"ㄅㄧˋ",
+  "邀":"ㄧㄠ", "還":"ㄏㄞˊ", "邊":"ㄅㄧㄢ", "那":"ㄋㄚˋ", "部":"ㄅㄨˋ", "郵":"ㄧㄡˊ", "都":"ㄉㄡ", "鄰":"ㄌㄧㄣˊ", "醬":"ㄐㄧㄤˋ", "重":"ㄓㄨㄥˋ",
+  "野":"ㄧㄝˇ", "鈴":"ㄌㄧㄥˊ", "錯":"ㄘㄨㄛˋ", "鐘":"ㄓㄨㄥ", "門":"ㄇㄣˊ", "閉":"ㄅㄧˋ", "開":"ㄎㄞ", "間":"ㄐㄧㄢ", "關":"ㄍㄨㄢ", "除":"ㄔㄨˊ",
+  "隊":"ㄉㄨㄟˋ", "隔":"ㄍㄜˊ", "難":"ㄋㄢˊ", "雨":"ㄩˇ", "雲":"ㄩㄣˊ", "需":"ㄒㄩ", "霜":"ㄕㄨㄤ", "露":"ㄌㄨˋ", "靠":"ㄎㄠˋ", "音":"ㄧㄣ",
+  "順":"ㄕㄨㄣˋ", "題":"ㄊㄧˊ", "顯":"ㄒㄧㄢˇ", "風":"ㄈㄥ", "餅":"ㄅㄧㄥˇ", "餐":"ㄘㄢ", "館":"ㄍㄨㄢˇ", "香":"ㄒㄧㄤ", "驟":"ㄓㄡˋ", "鳥":"ㄋㄧㄠˇ",
+  "麵":"ㄇㄧㄢˋ", "點":"ㄉㄧㄢˇ", "鼠":"ㄕㄨˇ"
+}/* readings-end */;
+const readingsStorage = 'berry-bakery-bopomofo';
+const readingRoots = [document.querySelector('main'), $('help-dialog')];
+const readingSelector = 'ruby, option';
+let showReadings = false;
+try { showReadings = localStorage.getItem(readingsStorage) === '1'; } catch {}
+
+function readingPairs(text) {
+  const chars = [...text];
+  return chars.map((character, index) => {
+    const next = chars[index + 1];
+    const word = character + (next || '');
+    let reading = BOPOMOFO[character];
+    if (word === '重來' || word === '重疊') reading = 'ㄔㄨㄥˊ';
+    if (character === '一' && next && '片個次起樣上下欄排條張封盤格邊'.includes(next)) {
+      reading = (BOPOMOFO[next] || '').endsWith('ˋ') ? 'ㄧˊ' : 'ㄧˋ';
+    }
+    if (character === '不' && (BOPOMOFO[next] || '').endsWith('ˋ')) reading = 'ㄅㄨˊ';
+    return [character, reading];
+  });
+}
+
+function addRuby(node) {
+  const characters = readingPairs(node.data);
+  if (!characters.some(([, reading]) => reading)) return;
+  const fragment = document.createDocumentFragment();
+  for (const [character, reading] of characters) {
+    if (!reading) {
+      fragment.append(character);
+      continue;
+    }
+    const ruby = document.createElement('ruby');
+    const base = document.createElement('span');
+    base.textContent = character;
+    const rt = document.createElement('rt');
+    rt.setAttribute('aria-hidden', 'true');
+    const syllable = document.createElement('span');
+    syllable.className = 'reading-syllable';
+    for (const symbol of reading.replace(/[˙ˊˇˋ]/g, '')) {
+      const letter = document.createElement('span');
+      letter.className = 'reading-symbol';
+      letter.textContent = symbol;
+      syllable.append(letter);
+    }
+    rt.append(syllable);
+    const tone = reading.match(/[˙ˊˇˋ]/)?.[0];
+    if (tone) {
+      const mark = document.createElement('span');
+      mark.className = tone === '˙' ? 'reading-mark light' : 'reading-mark';
+      mark.textContent = tone;
+      if (tone === '˙') rt.prepend(mark);
+      else rt.append(mark);
+    }
+    ruby.append(base, rt);
+    fragment.append(ruby);
+  }
+  node.replaceWith(fragment);
+}
+
+function setLevelReadingLabels() {
+  for (const option of $('level').options) {
+    const index = Number(option.value);
+    const name = LEVELS[mode][index].name;
+    const base = (index + 1) + ' · ' + name;
+    const optionName = showReadings
+      ? readingPairs(name).map(([character, reading]) => character + (reading || '')).join(' ')
+      : name;
+    const star = completed.has(mode + '-' + index) ? ' ★' : '';
+    const label = (index + 1) + ' · ' + optionName + star;
+    if (option.textContent !== label) option.textContent = label;
+    if (showReadings && option.selected) {
+      const overlay = $('select-reading');
+      if (overlay.dataset.text !== base + star) {
+        overlay.dataset.text = base + star;
+        overlay.textContent = base + star;
+      }
+    }
+  }
+}
+
+function syncReadings() {
+  readingObserver.disconnect();
+  setLevelReadingLabels();
+  for (const root of readingRoots) {
+    if (showReadings) {
+      for (const control of root.querySelectorAll('button, summary, h1, h2')) {
+        if (control.hasAttribute('aria-label') && !control.hasAttribute('data-reading-label')) continue;
+        const name = [...control.querySelectorAll('rt')].reduce((text, rt) =>
+          text.replace(rt.textContent, ''), control.textContent).trim();
+        if (name) {
+          control.setAttribute('aria-label', name);
+          control.setAttribute('data-reading-label', '');
+        }
+      }
+      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+        acceptNode: node => node.parentElement?.closest(readingSelector)
+          ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT,
+      });
+      const nodes = [];
+      while (walker.nextNode()) nodes.push(walker.currentNode);
+      nodes.forEach(addRuby);
+    } else {
+      for (const control of root.querySelectorAll('[data-reading-label]')) {
+        control.removeAttribute('aria-label');
+        control.removeAttribute('data-reading-label');
+      }
+      const parents = new Set();
+      for (const ruby of root.querySelectorAll('ruby')) {
+        parents.add(ruby.parentNode);
+        ruby.replaceWith(ruby.firstElementChild.textContent);
+      }
+      parents.forEach(parent => parent.normalize());
+    }
+  }
+  if (showReadings) {
+    readingRoots.forEach(root => readingObserver.observe(root, {childList: true, subtree: true, characterData: true}));
+  }
+}
+
+function applyReadingPreference() {
+  document.body.classList.toggle('readings', showReadings);
+  $('reading-toggle').setAttribute('aria-pressed', showReadings);
+  syncReadings();
+}
+
+const readingObserver = new MutationObserver(syncReadings);
+$('reading-toggle').addEventListener('click', () => {
+  showReadings = !showReadings;
+  try { localStorage.setItem(readingsStorage, showReadings ? '1' : '0'); } catch {}
+  applyReadingPreference();
+});
+
 start();
+applyReadingPreference();
 </script>
 </body>
 </html>
