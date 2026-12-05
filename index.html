@@ -8,9 +8,9 @@
 <meta name="description" content="看線索，把九片餅乾送進烤盤。從親子入門到主廚挑戰的九宮格推理遊戲。">
 <style>
 :root{color-scheme:light;--ink:#30254d;--muted:#625576;--purple:#6240bd;--deep:#5534ac;--line:#e9e1f7;--cream:#fff9ee;--mint:#cef2d8;--white:#fff;--shadow:0 5px 0 #e9dff6;font-family:"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif}
-*{box-sizing:border-box}body{margin:0;background:#f5f1ff;color:var(--ink);font-size:16px}button,select{font:inherit;color:inherit}button{cursor:pointer}button:focus-visible,select:focus-visible{outline:3px solid #7349d0;outline-offset:3px}button:disabled{cursor:default;opacity:.47}.shell{max-width:1160px;margin:auto;padding:0 28px 48px}.top{height:74px;display:flex;justify-content:space-between;align-items:center}.brand{display:flex;align-items:center;gap:10px;font-weight:850;font-size:16px}.brand-mark{background:#e8d9ff;border-radius:12px;width:40px;height:40px;display:grid;place-items:center}.soft-button{padding:9px 15px;background:#fff;border:1px solid #e4d9f5;border-radius:12px;font-weight:750;font-size:.9rem}.soft-button:hover{background:#f2eaff}
+*{box-sizing:border-box}body{margin:0;background:#f5f1ff;color:var(--ink);font-size:16px}button,button{cursor:pointer}button:focus-visible{outline:3px solid #7349d0;outline-offset:3px}button:disabled{cursor:default;opacity:.47}.shell{max-width:1160px;margin:auto;padding:0 28px 48px}.top{height:74px;display:flex;justify-content:space-between;align-items:center}.brand{display:flex;align-items:center;gap:10px;font-weight:850;font-size:16px}.brand-mark{background:#e8d9ff;border-radius:12px;width:40px;height:40px;display:grid;place-items:center}.soft-button{padding:9px 15px;background:#fff;border:1px solid #e4d9f5;border-radius:12px;font-weight:750;font-size:.9rem}.soft-button:hover{background:#f2eaff}
 .hero{min-height:225px;border-radius:26px;background:#e9dcff;position:relative;overflow:hidden;display:flex;align-items:center;padding:32px 40px;isolation:isolate}.hero-copy{z-index:1}.hero h1{margin:0 0 10px;font-size:clamp(2.05rem,5vw,3.65rem);line-height:1.13;font-weight:950;letter-spacing:.035em}.hero p{margin:0;font-weight:650;color:#5c4979;line-height:1.7}.art{position:absolute;inset:0 0 0 auto;width:40%;pointer-events:none}.art:before{content:"";position:absolute;width:280px;height:280px;border:2px dashed #cbb5f2;border-radius:50%;right:35px;top:-30px}.art:after{content:"";position:absolute;width:330px;height:330px;border:2px solid #f7efff;border-radius:50%;right:11px;top:-53px}.art-cookie{position:absolute;z-index:1;filter:drop-shadow(0 10px 0 #b59ada66)}.art-cookie.main{right:26%;top:19%;transform:rotate(-14deg)}.art-cookie.side{right:10%;top:43%;transform:rotate(15deg)}.art-cookie.mini{right:61%;top:46%;transform:rotate(20deg)}.spark{position:absolute;color:#986bd5;font-size:28px;font-weight:900}.spark.one{right:15%;top:14%}.spark.two{right:53%;top:14%;font-size:18px}.spark.three{right:50%;bottom:11%;font-size:22px}.crumb{position:absolute;width:9px;height:9px;background:#b290e6;border-radius:40%;transform:rotate(30deg);right:71%;top:37%}
-.bar{display:flex;align-items:center;justify-content:space-between;gap:15px;margin:23px 0 19px}.tabs{display:flex;gap:5px;padding:5px;background:#ebe3f9;border-radius:14px}.tab{border:0;background:transparent;padding:10px 15px;border-radius:10px;font-weight:800;color:#55476c;font-size:.94rem;white-space:nowrap}.tab[aria-pressed="true"]{background:#fff;color:var(--deep);box-shadow:0 2px 4px #4723781a}.tab:hover:not([aria-pressed="true"]){background:#f4eefe}.level-control{display:flex;align-items:center;gap:8px;font-weight:800;font-size:.9rem}.select-wrap{position:relative}.select-wrap:after{content:"";position:absolute;width:7px;height:7px;border:solid var(--purple);border-width:0 2px 2px 0;transform:rotate(45deg);right:15px;top:15px;pointer-events:none}select{appearance:none;background:#fff;border:1px solid #e4d9f5;border-radius:12px;padding:10px 32px 10px 12px;font-weight:750}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:15px;margin:23px 0 19px}.tabs{display:flex;gap:5px;padding:5px;background:#ebe3f9;border-radius:14px}.tab{border:0;background:transparent;padding:10px 15px;border-radius:10px;font-weight:800;color:#55476c;font-size:.94rem;white-space:nowrap}.tab[aria-pressed="true"]{background:#fff;color:var(--deep);box-shadow:0 2px 4px #4723781a}.tab:hover:not([aria-pressed="true"]){background:#f4eefe}
 .game{display:grid;grid-template-columns:1fr .87fr;gap:18px;align-items:start}.panel{border:1px solid var(--line);border-radius:22px;background:#fff;box-shadow:var(--shadow);min-width:0;padding:23px}.panel h2{font-size:1.25rem;margin:0;font-weight:900}.panel-header{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:14px}.counter{font-size:.86rem;color:var(--deep);background:#f1e9ff;padding:5px 9px;border-radius:999px;font-weight:850;white-space:nowrap}.board-shell{width:min(100%,333px);margin:0 auto 15px;display:grid;grid-template-columns:23px 1fr;grid-template-rows:19px 1fr;gap:4px}.axes{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;align-items:center;color:#746280;font-size:.82rem;font-weight:900}.axes.rows{grid-template-columns:1fr;grid-template-rows:repeat(3,1fr)}.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;padding:9px;border-radius:20px;background:#efdac5;box-shadow:inset 0 -4px #e2c5ac;aspect-ratio:1}.cell{border:2px dashed #deba98;background:#fff5e5;display:grid;place-items:center;border-radius:13px;position:relative;min-width:0;padding:0;touch-action:manipulation}.cell:hover,.cell.drag-over{border-color:#9870da;background:#f6ecff}.cell.filled{border-style:solid;border-color:#f8e4cb}.cell.highlight{border:2px solid #9061d7;background:#efe1ff}.cell[aria-pressed="true"]{outline:3px solid #7952c7;outline-offset:-2px}.cell.incorrect{border:2px solid #c94858;background:#ffedf0}.cell.correct{border:2px solid #58a26f;background:#edf9ec}.cell .cookie{width:68%;max-width:64px}.plus{font-size:1.4rem;color:#987856;font-weight:700}.rack-label{font-weight:850;margin:0 0 7px;font-size:.94rem}.rack{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:5px}.rack-slot{height:48px;display:grid;place-items:center;background:#f6f0ff;border:1px solid #ebdefa;border-radius:10px;padding:0;min-width:0}.rack-slot .cookie{width:75%;max-width:39px}.rack-slot:hover:enabled,.rack-slot[aria-pressed="true"]{border-color:#9868d8;background:#ead9ff}.rack-slot[aria-pressed="true"]{outline:2px solid #8654d0;outline-offset:1px}.rack-slot:disabled{opacity:1;background:#faf8fc;border-style:dashed;color:#9b87b0}.actions{display:grid;grid-template-columns:auto auto 1fr;gap:7px;margin-top:14px}.actions button{min-height:43px}.action-primary{background:var(--purple);border:1px solid var(--purple);color:#fff;border-radius:12px;font-weight:900;padding:8px 12px;box-shadow:0 3px 0 #49299f}.action-primary:hover{background:#5534ac}.action-hint{background:var(--mint);border:1px solid #aeddbd;border-radius:12px;font-weight:850;padding:8px 12px}.action-hint:hover{background:#b6ebc4}.status{margin:13px 0 0;min-height:1.55em;line-height:1.55;font-weight:650;font-size:.88rem;color:var(--muted)}.status.win{color:#216139;font-weight:850}.status.warn{color:#962e49}
 .clue-intro{margin:0 0 13px;color:var(--muted);font-size:.9rem;line-height:1.55}.clues{display:grid;gap:7px;list-style:none;padding:0;margin:0}.clue{width:100%;display:flex;align-items:center;gap:9px;text-align:left;border:1px solid #efe6fb;border-radius:12px;background:#faf7ff;padding:7px 9px;min-height:43px;line-height:1.36;font-weight:700;font-size:.9rem}.clue:hover,.clue[aria-pressed="true"]{background:#eee2ff;border-color:#c6a5f2}.clue .cookie{width:25px;flex:none}.clue strong{color:var(--deep);font-weight:900}.mini-grid{margin-left:auto;flex:none;display:grid;grid-template-columns:repeat(3,6px);gap:2px}.mini-grid i{width:6px;height:6px;border-radius:2px;background:#e5dbf1}.mini-grid i.on{background:#8654d0}.mini-grid i.off{background:#c86073}.bottom-progress{margin-top:20px;display:flex;gap:8px;align-items:center;color:var(--muted);font-weight:720;font-size:.88rem}.bottom-progress .star{color:#7650c8;font-size:1.1rem}.win-actions{display:flex;gap:8px;align-items:center;margin-top:9px}.win-actions[hidden]{display:none}
 .cookie{display:inline-block;aspect-ratio:1;width:22px;position:relative;vertical-align:middle;flex:none;--dough:#ffcf84;--toast:#bb732f;--chip:#8d4f33;isolation:isolate}.cookie.f1{--dough:#f5aec6;--toast:#b3537f;--chip:#792350}.cookie.f2{--dough:#d6b4ff;--toast:#8c5bc2;--chip:#532c8d}.cookie:before,.cookie:after{content:"";position:absolute;inset:5%;border-radius:19%;background:var(--toast);z-index:-2}.cookie:after{inset:5% 8% 13%;background:radial-gradient(circle at 34% 29%,#fff9 0 5%,transparent 7%),var(--dough);z-index:-1}.cookie.circle:before,.cookie.circle:after{border-radius:50%}.cookie.triangle:before,.cookie.triangle:after{clip-path:polygon(44% 5%,51% 2%,58% 7%,98% 84%,98% 91%,93% 97%,8% 97%,2% 91%,3% 84%);border-radius:0}.cookie.triangle:after{inset:5% 10% 13%}.cookie b{position:absolute;width:15%;height:15%;border-radius:50%;background:var(--chip);top:47%;left:43%;transform:rotate(15deg);box-shadow:0 1px #ffffff57}.cookie.f1 b:first-child{left:29%;top:49%}.cookie.f1 b:nth-child(2){left:56%;top:49%}.cookie.f2 b:first-child{left:43%;top:34%}.cookie.f2 b:nth-child(2){left:28%;top:58%}.cookie.f2 b:nth-child(3){left:57%;top:58%}.brand-mark .cookie{width:29px}.art .main .cookie{width:127px}.art .side .cookie{width:87px}.art .mini .cookie{width:65px}
@@ -22,16 +22,35 @@ dialog{border:1px solid var(--line);border-radius:21px;padding:25px;width:min(92
 @media(max-width:760px){.pocket-clues{display:block;background:#f5edff;border-radius:14px;padding:8px;margin-bottom:12px}.pocket-nav{display:flex;align-items:center;justify-content:space-between;gap:5px;margin-bottom:6px}.pocket-nav .soft-button{padding:5px 8px;min-height:34px;font-size:.82rem}.pocket-count{font-size:.83rem;font-weight:850;color:var(--deep)}.pocket-clues .clue{background:white}.pocket-clues .clue[aria-pressed="true"]{background:#eee2ff}}
 @media(max-width:360px){.tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));flex-basis:100%}}
 .clue strong .cookie{width:19px;margin-inline:3px}
-.top-actions{display:flex;gap:7px;align-items:center}.reading-toggle[aria-pressed="true"]{background:#e7d9ff;border-color:#aa8cdb;color:var(--deep)}.select-reading{display:none}
+.top-actions{display:flex;gap:7px;align-items:center}.reading-toggle[aria-pressed="true"]{background:#e7d9ff;border-color:#aa8cdb;color:var(--deep)}
 ruby{display:inline-flex;align-items:center;gap:.08em;vertical-align:baseline;white-space:nowrap}
 rt{position:relative;display:block;font-size:.54em;font-weight:650;letter-spacing:0;line-height:1;color:var(--deep);padding-right:.28em}
 .reading-syllable{display:flex;flex-direction:column;align-items:center}
 .reading-symbol{display:block;line-height:.76}
 .reading-mark{position:absolute;left:.87em;top:50%;transform:translateY(-30%);font-size:.87em;line-height:1}
 .reading-mark.light{left:50%;top:-.55em;transform:translateX(-65%)}
-.readings .hero h1{line-height:1.37}.readings .hero h1 rt{font-size:.39em}.readings .clue{line-height:1.65}.readings .soft-button,.readings .tab{line-height:1.3}.readings .select-wrap select{color:transparent;width:clamp(10.5rem,58vw,15rem);min-height:52px}.readings .select-wrap option{color:var(--ink)}.readings .select-reading{position:absolute;inset:0 28px 0 12px;display:flex;align-items:center;pointer-events:none;font-size:.88rem;line-height:1.28}.readings .select-wrap:after{top:23px}
+.readings .hero h1{line-height:1.37}.readings .hero h1 rt{font-size:.39em}.readings .clue{line-height:1.65}.readings .soft-button,.readings .tab{line-height:1.3}
 @media(max-width:760px){.readings .tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));flex-basis:100%}.readings .art{opacity:.28}.readings .hero h1{font-size:clamp(1.55rem,7.6vw,2.05rem)}.readings .pocket-nav{gap:4px}.readings .pocket-nav .soft-button{font-size:.78rem;padding-inline:5px;white-space:nowrap}.readings .pocket-count{font-size:.76rem;white-space:nowrap}}
 @media(max-width:400px){.top-actions{gap:4px}.top-actions .soft-button{padding-inline:9px;white-space:nowrap}.readings .brand>span:last-child{display:none}.readings .hero p{max-width:255px}}
+.bar.question-picker{padding:9px 13px;background:#fff;border:2px solid #e5d8f3;border-radius:20px;box-shadow:0 3px #e9e0f7;gap:10px 16px;flex-wrap:wrap}
+.picker-tier,.picker-question{display:flex;align-items:center;gap:8px;min-width:0}
+.picker-tier{flex:1 1 auto}.picker-question{flex:0 1 auto}
+.picker-label{font-size:.875rem;color:var(--muted);font-weight:800;white-space:nowrap}
+.question-menu{display:grid;gap:6px;min-width:0}
+.question-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.question-ranges,.question-numbers{display:grid;gap:5px}
+.question-ranges{grid-auto-columns:minmax(0,1fr);grid-auto-flow:column}
+.question-numbers{grid-template-columns:repeat(10,minmax(30px,1fr))}
+.question-choice{position:relative;min-width:0;min-height:33px;padding:2px 5px;border:1px solid #e1d3f5;border-radius:10px;background:#f8f0ff;color:#503371;font-size:.875rem;font-weight:750;white-space:nowrap}
+.question-choice[hidden]{display:none}
+.question-choice:hover{background:#efddff}
+.question-choice[aria-pressed=true],.question-choice[aria-current=step]{background:#e2c9fd;color:#432260;border-color:#bd98e3}
+.question-choice.passed::after{content:"✓";position:absolute;top:-7px;right:-3px;min-width:15px;border-radius:9px;background:#c8f2cd;color:#17492e;font-size:.71rem}
+.question-number{min-height:36px}.question-name{margin:0;color:var(--muted);font-size:.875rem;font-weight:800;line-height:1.5}
+@media(max-width:760px){.picker-tier,.picker-question{display:grid;grid-template-columns:max-content minmax(0,1fr);width:100%}.picker-tier .tabs{width:100%;flex-wrap:wrap}.question-top{gap:5px}}
+@media(max-width:500px){.question-numbers{grid-template-columns:repeat(5,minmax(0,1fr))}.question-ranges{width:100%}.question-choice{min-height:36px}}
+@media(max-width:445px){.picker-tier,.picker-question{grid-template-columns:minmax(0,1fr);gap:5px}.picker-tier .tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:360px){.picker-tier .tab{padding-inline:3px;font-size:.79rem}}
 </style>
 </head>
 <body>
@@ -47,15 +66,27 @@ rt{position:relative;display:block;font-size:.54em;font-weight:650;letter-spacin
     <div class="hero-copy"><h1 id="title">莓果餅乾工坊</h1><p>看線索，找位置。<br>把 9 片餅乾送進烤盤！</p></div>
     <div class="art" aria-hidden="true"><span class="spark one">✦</span><span class="spark two">✧</span><span class="spark three">✦</span><span class="crumb"></span><span class="art-cookie main" data-cookie="8"></span><span class="art-cookie mini" data-cookie="3"></span><span class="art-cookie side" data-cookie="1"></span></div>
   </section>
-  <div class="bar">
-    <div class="tabs" aria-label="選擇難度">
-      <button class="tab" data-mode="0" type="button">小小烘焙師</button>
-      <button class="tab" data-mode="3" type="button">餅乾小幫手</button>
-      <button class="tab" data-mode="1" type="button">家庭挑戰</button>
-      <button class="tab" data-mode="2" type="button">主廚級</button>
+  <section class="bar question-picker" aria-label="選難度和題目">
+    <div class="picker-tier">
+      <span class="picker-label">選難度</span>
+      <div class="tabs" role="group" aria-label="選擇難度">
+        <button class="tab" data-mode="0" type="button">小小烘焙師</button>
+        <button class="tab" data-mode="3" type="button">餅乾小幫手</button>
+        <button class="tab" data-mode="1" type="button">家庭挑戰</button>
+        <button class="tab" data-mode="2" type="button">主廚級</button>
+      </div>
     </div>
-    <label class="level-control">關卡 <span class="select-wrap"><select id="level" aria-label="關卡"></select><span class="select-reading" aria-hidden="true"><span id="select-reading"></span></span></span></label>
-  </div>
+    <div class="picker-question">
+      <span class="picker-label">選題目</span>
+      <div class="question-menu">
+        <div class="question-top">
+          <nav class="question-ranges" id="question-ranges" aria-label="題號範圍"></nav>
+          <p class="question-name" id="question-name"></p>
+        </div>
+        <nav class="question-numbers" id="question-numbers" aria-label="選題目"></nav>
+      </div>
+    </div>
+  </section>
   <div class="game">
     <section class="panel" aria-labelledby="board-title">
       <div class="panel-header"><h2 id="board-title">我的烤盤</h2><span class="counter" id="counter"></span></div>
@@ -147,6 +178,56 @@ let completed = new Set(Array.isArray(saved.completed) ? saved.completed : []);
 let board, history, selected, activeClue, pocketIndex, feedback, won, dragCookie;
 const puzzle = () => LEVELS[mode][level];
 const key = () => mode + '-' + level;
+const questionsPerPage = 10;
+let questionPage = Math.floor(level / questionsPerPage);
+const rangeCount = Math.ceil(Math.max(...LEVELS.map(group => group.length)) / questionsPerPage);
+
+function questionButtons(container, count, extraClass, select) {
+  return Array.from({ length: count }, (_, index) => {
+    const button = document.createElement('button');
+    button.className = 'question-choice ' + extraClass;
+    button.type = 'button';
+    button.addEventListener('click', () => select(index));
+    $(container).append(button);
+    return button;
+  });
+}
+
+const ranges = questionButtons('question-ranges', rangeCount, 'question-range', index => {
+  questionPage = index;
+  renderQuestions();
+});
+const numbers = questionButtons('question-numbers', questionsPerPage, 'question-number', index => {
+  const nextLevel = questionPage * questionsPerPage + index;
+  if (nextLevel === level) return;
+  level = nextLevel;
+  start();
+});
+
+function renderQuestions() {
+  const levels = LEVELS[mode];
+  ranges.forEach((button, index) => {
+    const first = index * questionsPerPage + 1;
+    const last = Math.min(levels.length, first + questionsPerPage - 1);
+    button.hidden = first > levels.length;
+    if (button.hidden) return;
+    button.textContent = first === last ? String(first) : first + '–' + last;
+    button.setAttribute('aria-label', first === last ? '第 ' + first + ' 題' : '第 ' + first + ' 到 ' + last + ' 題');
+    button.setAttribute('aria-pressed', index === questionPage);
+  });
+  numbers.forEach((button, index) => {
+    const question = questionPage * questionsPerPage + index;
+    button.hidden = question >= levels.length;
+    if (button.hidden) return;
+    const passed = completed.has(mode + '-' + question);
+    button.textContent = question + 1;
+    button.classList.toggle('passed', passed);
+    button.setAttribute('aria-label', '第 ' + (question + 1) + ' 題 ' + levels[question].name + (passed ? '，已過關' : ''));
+    if (question === level) button.setAttribute('aria-current', 'step');
+    else button.removeAttribute('aria-current');
+  });
+  $('question-name').textContent = puzzle().name;
+}
 function persist() {
   try { localStorage.setItem(STORAGE, JSON.stringify({ mode, level, completed: [...completed] })); } catch {}
 }
@@ -162,9 +243,8 @@ function start() {
   won = false;
   modeButtons.forEach(button =>
     button.setAttribute('aria-pressed', Number(button.dataset.mode) === mode));
-  $('level').replaceChildren(...LEVELS[mode].map(({name}, i) => new Option(
-    (i + 1) + ' · ' + name + (completed.has(mode + '-' + i) ? ' ★' : ''), i)));
-  $('level').value = level;
+  questionPage = Math.floor(level / questionsPerPage);
+  renderQuestions();
   $('clue-intro').textContent = [
     '先找出指定格子的餅乾。點小卡就會亮起對應位置。',
     '把位置線索和餅乾之間的關係一起看。',
@@ -348,8 +428,7 @@ $('check').addEventListener('click', () => {
     won = true;
     completed.add(key());
     persist();
-    const option = $('level').selectedOptions[0];
-    option.textContent = (level + 1) + ' · ' + puzzle().name + ' ★';
+    renderQuestions();
     status('出爐囉！9 片餅乾全部放對了。', 'win');
   }
   render();
@@ -358,10 +437,9 @@ $('next').addEventListener('click', () => {
   if (level + 1 < LEVELS[mode].length) level++;
   else { mode = modeOrder[modeOrder.indexOf(mode) + 1]; level = 0; }
   start();
-  $('level').focus();
+  numbers[level % questionsPerPage].focus();
 });
 $('reset').addEventListener('click', start);
-$('level').addEventListener('change', event => { level = Number(event.target.value); start(); });
 modeButtons.forEach(button => button.addEventListener('click', () => {
   const nextMode = Number(button.dataset.mode);
   if (nextMode !== mode) { mode = nextMode; level = 0; start(); }
@@ -513,7 +591,7 @@ const BOPOMOFO = /* readings-start */{
 }/* readings-end */;
 const readingsStorage = 'berry-bakery-bopomofo';
 const readingRoots = [document.querySelector('main'), $('help-dialog')];
-const readingSelector = 'ruby, option';
+const readingSelector = 'ruby';
 let showReadings = false;
 try { showReadings = localStorage.getItem(readingsStorage) === '1'; } catch {}
 
@@ -569,30 +647,8 @@ function addRuby(node) {
   node.replaceWith(fragment);
 }
 
-function setLevelReadingLabels() {
-  for (const option of $('level').options) {
-    const index = Number(option.value);
-    const name = LEVELS[mode][index].name;
-    const base = (index + 1) + ' · ' + name;
-    const optionName = showReadings
-      ? readingPairs(name).map(([character, reading]) => character + (reading || '')).join(' ')
-      : name;
-    const star = completed.has(mode + '-' + index) ? ' ★' : '';
-    const label = (index + 1) + ' · ' + optionName + star;
-    if (option.textContent !== label) option.textContent = label;
-    if (showReadings && option.selected) {
-      const overlay = $('select-reading');
-      if (overlay.dataset.text !== base + star) {
-        overlay.dataset.text = base + star;
-        overlay.textContent = base + star;
-      }
-    }
-  }
-}
-
 function syncReadings() {
   readingObserver.disconnect();
-  setLevelReadingLabels();
   for (const root of readingRoots) {
     if (showReadings) {
       for (const control of root.querySelectorAll('button, summary, h1, h2')) {
