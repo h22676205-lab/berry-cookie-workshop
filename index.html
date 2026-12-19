@@ -27,8 +27,8 @@ dialog{border:1px solid var(--line);border-radius:21px;padding:25px;width:min(92
 .reading-annotation{display:inline-flex;align-items:center;margin-inline-start:.1em;line-height:.9;color:#43206b}
 .reading-syllable{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:.8em;min-height:2.55em}
 .reading-syllable>span{display:block}
-.tone-mark{display:block;flex:none;width:max(8px,.91em);height:max(8px,.84em);color:#43206b}
-.tone-mark[data-tone="˙"]{width:100%;height:.5em}
+.tone-mark{display:block;flex:none;width:max(4px,.455em);height:max(4px,.42em);color:#43206b}
+.tone-mark[data-tone="˙"]{width:100%;height:.25em}
 .reading-annotation{font-size:max(8.5px,.54em);font-weight:700}
 .readings .hero h1{line-height:1.37}.readings .hero h1 .reading-annotation{font-size:max(8.5px,.39em)}.readings .clue{line-height:1.65}.readings .soft-button,.readings .tab{line-height:1.3}
 @media(max-width:760px){.readings .tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));flex-basis:100%}.readings .art{opacity:.28}.readings .hero h1{font-size:clamp(1.55rem,7.6vw,2.05rem)}.readings .pocket-nav{gap:4px}.readings .pocket-nav .soft-button{font-size:.78rem;padding-inline:5px;white-space:nowrap}.readings .pocket-count{font-size:.76rem;white-space:nowrap}}
@@ -597,8 +597,9 @@ const BOPOMOFO = /* readings-start */{
 const readingsStorage = 'berry-bakery-bopomofo';
 const readingRoots = [document.querySelector('main'), $('help-dialog')];
 const readingSelector = '.reading-unit';
-const tonePaths = {"ˉ":"M2 5h8","ˊ":"M2 9l8-7","ˇ":"M2 3l4 5 4-5","ˋ":"M2 2l8 7"};
+const tonePaths = {"ˊ":"M2 9l8-7","ˇ":"M2 3l4 5 4-5","ˋ":"M2 2l8 7"};
 function toneIcon(tone) {
+  if (tone === "ˉ") return "";
   const shape = tone === "˙" ? '<circle cx="6" cy="5" r="2" fill="currentColor" stroke="none"/>' : '<path d="' + tonePaths[tone] + '"/>';
   return '<svg class="tone-mark" data-tone="' + tone + '" viewBox="0 0 12 11" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' + shape + '</svg>';
 }
